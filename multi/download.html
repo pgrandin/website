@@ -1,0 +1,39 @@
+---
+layout: multi
+title: Download
+nav: download
+description: Download Navit 0.5.9 for Android, Linux, Windows, Windows CE, TomTom and Sailfish OS, and get ready-made maps for 330 regions.
+---
+<section class="land">
+  <div class="wrap page-head">
+    <h1>Download Navit 0.5.9</h1>
+    <p>Released on 5 December 2026. <a href="navit-0-5-9.html">See what changed</a>, or get every file from the <a href="https://github.com/navit-gps/navit/releases/tag/v0.5.9">GitHub release page</a>.</p>
+  </div>
+</section>
+<section class="band" id="download">
+  <div class="wrap">
+        <div class="table-scroll">
+      <table class="dl">
+        <tr><th scope="row">Android</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-android-v0.5.9-signed.apk">APK</a>, 9.2 MB</td><td>Also on <a href="https://f-droid.org/packages/org.navitproject.navit/">F-Droid</a>.</td></tr>
+        <tr><th scope="row">Linux</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-linux-v0.5.9.tar.gz">tar.gz</a>, 6.0 MB</td><td>On Debian and Ubuntu: <code>sudo apt install navit</code>. Distribution packages can be older than this release.</td></tr>
+        <tr><th scope="row">Windows</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-win32-v0.5.9.exe">Installer</a>, 5.9 MB</td><td></td></tr>
+        <tr><th scope="row">Windows CE</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-wince-v0.5.9.cab">CAB</a>, 20.2 MB, or <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-wince-v0.5.9.zip">ZIP</a>, 5.9 MB</td><td>For pocket PCs and Windows CE car navigators.</td></tr>
+        <tr><th scope="row">TomTom</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-navitom_plugin-v0.5.9.zip">Plugin</a>, 12.7 MB, or <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-navitom_minimal-v0.5.9.zip">minimal</a>, 7.3 MB</td><td>The <a href="https://navit.readthedocs.io/en/latest/user/platforms/maintained/TomTom.html">TomTom guide</a> explains which one to use.</td></tr>
+        <tr><th scope="row">Sailfish OS</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-sailfish-v0.5.9-1.aarch64.rpm">ARM64 RPM</a> or <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-sailfish-v0.5.9-1.armv7hl.rpm">ARM RPM</a>, 4.3 MB</td><td></td></tr>
+        <tr><th scope="row">Source code</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-source-v0.5.9.tar.gz">tar.gz</a>, 34.1 MB, and <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-source-v0.5.9.tar.gz.asc">signature</a></td><td>Build guides are in the <a href="https://navit.readthedocs.io/en/latest/">documentation</a>.</td></tr>
+      </table>
+    </div>
+    <p class="more">Older versions are on the <a href="https://github.com/navit-gps/navit/releases">GitHub releases page</a>.</p>
+
+    <h2 class="steps-title">Start navigating in three steps</h2>
+    <ol class="steps">
+      <li><p>Install Navit for your device from the table above.</p></li>
+      <li>
+        <p>Get a map of your region. On Android, open the menu and choose <b>Download maps</b>. On other systems, download the <code>.bin</code> file for your region from the <a href="https://github.com/navit-gps/gh-actions-mapserver/releases/latest">Navit map server</a>, then add it to the map set in <code>navit.xml</code>:</p>
+        <pre><code>&lt;map type="binfile" enabled="yes" data="/path/to/region.bin"/&gt;</code></pre>
+        <p>You can also build your own map from any OpenStreetMap extract with <code>maptool</code>. The <a href="https://navit.readthedocs.io/en/latest/user/configuration/maps/osm.html">maps guide</a> explains how.</p>
+      </li>
+      <li><p>Set a destination and drive. From now on, Navit needs no network connection.</p></li>
+    </ol>
+  </div>
+</section>

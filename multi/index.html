@@ -1,0 +1,68 @@
+---
+layout: multi
+nav: home
+description: Navit is free, open source turn-by-turn navigation that works fully offline and sends no data. In development since 2005.
+---
+<section class="land">
+  <div class="wrap hero">
+    <div>
+      <h1>Turn-by-turn navigation that keeps your location to itself.</h1>
+      <p class="lede">Navit is free, open source navigation for driving, cycling and walking. It plans your route on your own device with OpenStreetMap maps, so it needs no account, no mobile data and no server.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="download.html">Download Navit 0.5.9</a>
+        <a class="btn btn-dark" href="https://github.com/navit-gps/navit"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Navit on GitHub</a>
+      </div>
+      <p class="release">Version 0.5.9 came out on 5 December 2026. <a href="navit-0-5-9.html">See what changed</a>.</p>
+    </div>
+    <figure class="screen">
+      <img src="img/rome.png" width="800" height="500" alt="Navit's map of central Rome with a dark blue route along Via Petroselli, the next turn in 290 metres, the speed, and the arrival time.">
+      <figcaption>Navit guiding a car through central Rome.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band facts" aria-label="Navit in numbers">
+  <div class="wrap">
+    <p>Since <strong>December 2005</strong>, about <strong>100 developers</strong> have made <strong>8,902 commits</strong> to Navit, and <strong>372 volunteers</strong> have translated it into <strong>more than 50 languages</strong>. Every year since then has brought fixes, new features or translations.</p>
+  </div>
+</section>
+
+<section class="band land">
+  <div class="wrap">
+    <h2>Why people choose Navit</h2>
+    <ul class="teasers">
+      <li><h3>Private by design</h3><p>Routing, search and spoken directions run on your device. There is no account, and no server sees where you go.</p><p><a href="features.html#privacy">How Navit protects your privacy</a></p></li>
+      <li><h3>Light enough for old hardware</h3><p>Navit is written in C and stays fast on old 32-bit laptops, Raspberry Pis, and TomTom navigators with 32 MB of memory.</p><p><a href="features.html#hardware">Devices Navit runs on</a></p></li>
+      <li><h3>Works with your maps and gear</h3><p>Ready-made OpenStreetMap maps for 330 regions, any NMEA GPS receiver, and routing for car, truck, bike, foot and horse.</p><p><a href="features.html#compatibility">Maps, GPS and voice support</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>News and releases</h2>
+    <ul class="posts">
+{% for post in site.posts limit:3 %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        <h3><a href="{{ post.url | split: '/' | last }}">{{ post.title }}</a></h3>
+        <p>{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
+      </li>
+{% endfor %}
+    </ul>
+    <p class="more"><a href="news.html">All news and releases</a></p>
+  </div>
+</section>
+
+<section class="band land">
+  <div class="wrap callout">
+    <div>
+      <h2>Talk to the people who build Navit</h2>
+      <p>Ask a question, share your setup or report a bug. The developers are on Discord, and all the code is on GitHub.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://discord.gg/ADfXxZx"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Join the Navit Discord</a>
+      <a class="btn btn-dark" href="https://github.com/navit-gps/navit"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Navit on GitHub</a>
+    </div>
+  </div>
+</section>

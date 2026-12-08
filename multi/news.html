@@ -1,0 +1,26 @@
+---
+layout: multi
+title: News and releases
+nav: news
+description: Release notes and news from the Navit project.
+---
+<section class="land">
+  <div class="wrap page-head">
+    <h1>News and releases</h1>
+    <p>Release notes and project news. Every release is also on <a href="https://github.com/navit-gps/navit/releases">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <ul class="posts">
+{% for post in site.posts %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        <h2><a href="{{ post.url | split: '/' | last }}">{{ post.title }}</a></h2>
+        <p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+      </li>
+{% endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,202 @@
+/* Everything is served from this folder: no third-party fonts, scripts, or trackers. */
+@font-face {
+  font-family: "Overpass";
+  src: url("../fonts/overpass.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Colours come from Navit's own car map layout (navit_layout_car_shipped.xml). */
+:root {
+  --route: #0000a0;   /* street_route */
+  --land: #ffefb7;    /* poly_land */
+  --water: #82c8ea;   /* poly_water */
+  --road: #ffff00;    /* highway fill */
+  --casing: #ff0000;  /* highway casing */
+  --ink: #16163a;
+  --muted: #4a4a66;
+  --rule: #d8d4c0;
+  --paper: #ffffff;
+  --measure: 38rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  font-family: "Overpass", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: lining-nums;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--route); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { line-height: 1.08; margin: 0 0 .5em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); font-weight: 900; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 850; }
+h3 { font-size: 1.25rem; font-weight: 800; }
+p { margin: 0 0 1em; max-width: var(--measure); }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.band { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.land { background: var(--land); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 1; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 900; font-size: 1.6rem; color: var(--ink); text-decoration: none; }
+.brand img { width: 2.2rem; height: 2.2rem; }
+.top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.top nav a.btn { color: #fff; }
+.top nav a.btn:hover { text-decoration: none; }
+.btn-small { font-size: .95rem; padding: .55em 1em .45em; }
+.top nav a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem); }
+.hero p.lede { font-size: 1.25rem; }
+.hero .release { font-size: 1rem; color: var(--muted); margin-top: 1.25rem; }
+.screen { margin: 0; }
+.screen img { border: .5rem solid var(--ink); border-radius: .75rem; width: 100%; }
+.screen figcaption { font-size: .95rem; color: var(--muted); margin-top: .6rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .55em; padding: .75em 1.3em .6em; border-radius: .5rem;
+  font: inherit; font-weight: 800; font-size: 1.05rem; line-height: 1.2;
+  text-decoration: none; border: 2px solid var(--route); cursor: pointer;
+}
+.icon { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
+.btn-primary { background: var(--route); color: #fff; }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+.btn-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-dark:hover { background: var(--route); border-color: var(--route); }
+.btn-secondary { background: transparent; color: var(--route); }
+.btn-secondary:hover { background: var(--paper); }
+
+/* The numbers, said as a sentence */
+.facts p { font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.3; font-weight: 500; max-width: 46rem; margin: 0; }
+.facts strong { font-weight: 850; }
+
+/* Privacy */
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.nolist { list-style: none; margin: .4rem 0 0; padding: 0; font-size: 1.25rem; font-weight: 700; }
+.nolist li { display: flex; gap: .9rem; align-items: center; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
+.nolist li:first-child { border-top: 1px solid var(--rule); }
+/* A "no entry" road sign as the marker: each item is something Navit does not have. */
+.nolist li::before {
+  content: ""; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: linear-gradient(#fff, #fff) center / 62% 20% no-repeat, #d40000;
+}
+.aside { font-size: 1rem; color: var(--muted); margin-top: 2rem; }
+
+/* Hardware */
+blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 6px solid var(--route); max-width: var(--measure); }
+blockquote p { font-size: 1.3rem; font-weight: 600; line-height: 1.4; margin-bottom: .5rem; }
+blockquote footer { font-size: 1rem; color: var(--muted); }
+.devices { list-style: none; margin: 2.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1.5rem 1.25rem; }
+.devices figure { margin: 0; }
+.devices img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
+.devices figcaption { margin-top: .55rem; font-size: 1rem; line-height: 1.35; }
+.devices figcaption b { display: block; font-weight: 800; }
+.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 3rem; }
+.platforms p { font-size: 1.05rem; }
+
+/* Compatibility */
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 3rem; margin: 2rem 0 0; }
+.specs div { padding-block: 1.1rem; border-top: 1px solid var(--rule); }
+.specs dt { font-weight: 800; font-size: 1.15rem; margin-bottom: .25rem; }
+.specs dd { margin: 0; }
+
+/* History, drawn the way Navit draws a route: a navy line on a cased white street. */
+.route { --x: 2rem; --pad: 5.5rem; list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 var(--pad); position: relative; }
+.route::before, .route::after { content: ""; position: absolute; top: .4rem; bottom: 1.2rem; }
+.route::before { left: calc(var(--x) - 16px); width: 32px; background: #fff; border: 2px solid #9c9888; border-radius: 16px; }
+.route::after { left: calc(var(--x) - 6px); width: 12px; background: var(--route); border-radius: 6px; }
+.route li { position: relative; padding-bottom: 2.25rem; }
+.route li::before {
+  content: ""; position: absolute; z-index: 1; top: .3rem;
+  left: calc(var(--x) - var(--pad) - 11px); width: 22px; height: 22px;
+  border-radius: 50%; background: #fff; border: 5px solid var(--route);
+}
+.route li:last-child { padding-bottom: 0; }
+.route li:last-child::before { /* destination flag */
+  left: calc(var(--x) - var(--pad) - 15px); width: 30px; height: 30px; border-radius: 3px;
+  border: 2px solid var(--ink);
+  background: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 0 0 / 13px 13px;
+}
+.route h3 { font-size: 1.9rem; font-weight: 900; color: var(--route); margin-bottom: .2rem; }
+.route p { margin-bottom: .5em; }
+
+/* Download */
+.dl { width: 100%; border-collapse: collapse; margin: 2rem 0 0; font-size: 1.05rem; }
+.dl th, .dl td { text-align: left; vertical-align: top; padding: .9rem 1rem .8rem 0; border-top: 1px solid var(--rule); }
+.dl tr:last-child th, .dl tr:last-child td { border-bottom: 1px solid var(--rule); }
+.dl th { font-weight: 800; width: 11rem; }
+.dl td:last-child { color: var(--muted); }
+.dl a { font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+code, pre { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .92em; }
+:not(pre) > code { background: var(--land); padding: .05em .35em; border-radius: .25rem; }
+pre { background: var(--ink); color: #fff; padding: 1rem 1.25rem; border-radius: .4rem; overflow-x: auto; max-width: var(--measure); }
+.steps-title { margin-top: 3rem; }
+.steps { margin: 1.5rem 0 0; padding-left: 1.6rem; max-width: var(--measure); }
+.steps li { padding-left: .4rem; margin-bottom: 1.25rem; }
+.steps li::marker { font-weight: 900; color: var(--route); }
+.steps p { margin-bottom: .6em; }
+
+/* Get involved */
+.ways { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2.5rem; }
+.ways h3 { margin-bottom: .3rem; }
+.ways p { margin: 0 0 .5rem; font-size: 1.05rem; }
+.ways form { margin: 0; }
+.ways .actions { margin-top: .75rem; }
+
+/* Footer */
+.foot { background: var(--ink); color: #e9e8f2; font-size: 1rem; padding-block: 3rem; }
+.foot a { color: var(--land); }
+.foot :focus-visible { outline-color: var(--land); }
+.foot p { max-width: 46rem; }
+
+@media (max-width: 50rem) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); }
+  .route { --x: 1rem; --pad: 3.25rem; }
+  .route h3 { font-size: 1.6rem; }
+  .dl th { width: auto; }
+}
+
+/* Multi-page additions */
+.top nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; text-decoration-color: var(--route); }
+.page-head { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4rem); }
+.page-head h1 { margin-bottom: .35em; }
+.page-head p { font-size: 1.25rem; margin: 0; }
+.teasers { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 3rem; }
+.teasers li { border-top: 6px solid var(--route); padding-top: 1rem; }
+.teasers p { font-size: 1.05rem; margin-bottom: .6rem; }
+.posts { list-style: none; margin: 2rem 0 0; padding: 0; max-width: 46rem; }
+.posts li { padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.posts li:last-child { border-bottom: 1px solid var(--rule); }
+.posts time { display: block; font-size: 1rem; color: var(--muted); margin-bottom: .25rem; }
+.posts h2, .posts h3 { font-size: 1.4rem; margin-bottom: .35rem; }
+.posts h2 a, .posts h3 a { color: var(--ink); text-decoration: none; }
+.posts h2 a:hover, .posts h3 a:hover { text-decoration: underline; }
+.posts p { margin: 0; }
+.more { margin-top: 1.5rem; font-weight: 700; }
+.article { max-width: var(--measure); }
+.article h2 { font-size: 1.5rem; margin-top: 2.25rem; }
+.article ul { padding-left: 1.3rem; }
+.article li { margin-bottom: .45rem; }
+.callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 3rem; }
+.callout .actions { margin-top: 0; }

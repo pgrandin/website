@@ -1,0 +1,16 @@
+---
+layout: multi
+nav: news
+---
+<section class="land">
+  <div class="wrap page-head">
+    <h1>{{ page.title }}</h1>
+    <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap article">
+{{ content }}
+    <p class="more"><a href="news.html">All news and releases</a></p>
+  </div>
+</section>

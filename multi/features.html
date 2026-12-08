@@ -1,0 +1,76 @@
+---
+layout: multi
+title: Features
+nav: features
+description: Navit works fully offline, sends no data, runs on old and low-power hardware, and supports OpenStreetMap, Garmin and other map formats.
+---
+<section class="land">
+  <div class="wrap page-head">
+    <h1>Features</h1>
+    <p>Private by design, light enough for old hardware, and flexible enough for almost any map and GPS receiver.</p>
+  </div>
+</section>
+<section class="band" id="privacy">
+  <div class="wrap split">
+    <div>
+      <h2>Your location stays on your device</h2>
+      <p>Navit does all its work on the phone in your hand or the computer in your dashboard. Maps are files you download once. Routing, address search and spoken directions all run locally.</p>
+      <p>Navit has no server that receives your trips, so there is nothing to sell, leak or hand over. The only time it goes online is when you ask it to download a map.</p>
+      <p>You can check this yourself: every line of Navit is public under the GNU General Public License, version 2.</p>
+    </div>
+    <div>
+      <ul class="nolist">
+        <li>No account</li>
+        <li>No analytics or ad libraries</li>
+        <li>No server that sees where you go</li>
+        <li>No mobile data needed once a map is installed</li>
+      </ul>
+      <p class="aside">This website keeps the same rule. It sets no cookies, has no analytics, and loads no fonts or scripts from other servers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band land" id="hardware">
+  <div class="wrap">
+    <h2>It runs on the device you already have</h2>
+    <p>Navit is written in C and draws its own maps, so it stays fast on hardware that newer apps left behind. On TomTom navigators it runs in 32 MB of memory. A $20 USB GPS receiver, an old laptop and a Navit map make a complete navigation system.</p>
+    <blockquote>
+      <p>“The hardware for this project does not need to be high-end. I had good results using both old Atom and i386 32-bit processors.”</p>
+      <footer>Pete Metcalfe, <a href="https://www.linux-magazine.com/Issues/2025/300/Navit"><cite>Linux Magazine</cite> issue 300</a>, 2025</footer>
+    </blockquote>
+
+    <ul class="devices">
+      <li><figure><img src="../img/openmoko.jpg" width="640" height="480" loading="lazy" alt="Openmoko Neo 1973 phone showing a Navit map of a river and roads."><figcaption><b>Openmoko Neo 1973</b>Open Linux phone</figcaption></figure></li>
+      <li><figure><img src="../img/zaurus.jpg" width="800" height="600" loading="lazy" alt="Sharp Zaurus clamshell PDA showing a Navit map with a route in red."><figcaption><b>Sharp Zaurus</b>Linux PDA with a keyboard</figcaption></figure></li>
+      <li><figure><img src="../img/mypal.jpg" width="556" height="544" loading="lazy" alt="Asus MyPal pocket computer held in a hand, showing a Navit street map."><figcaption><b>Asus MyPal</b>Windows CE pocket PC</figcaption></figure></li>
+      <li><figure><img src="../img/pandora.jpg" width="800" height="600" loading="lazy" alt="OpenPandora handheld on a stone post next to a Bluetooth GPS receiver, showing a Navit map of Rostock."><figcaption><b>OpenPandora</b>Linux gaming handheld with a Bluetooth GPS</figcaption></figure></li>
+      <li><figure><img src="../img/toughbook.jpg" width="800" height="533" loading="lazy" alt="Panasonic Toughbook tablet PC showing Navit's map with a red route."><figcaption><b>Panasonic Toughbook</b>Rugged tablet PC</figcaption></figure></li>
+    </ul>
+
+    <div class="platforms">
+      <div>
+        <h3>Supported today</h3>
+        <p>Linux, including the <a href="https://navit.readthedocs.io/en/latest/user/platforms/maintained/linux/raspberry_pi.html">Raspberry Pi</a>. Android. Windows. Windows CE. <a href="https://navit.readthedocs.io/en/latest/user/platforms/maintained/TomTom.html">TomTom navigators</a>. Sailfish OS on ARM and ARM64.</p>
+      </div>
+      <div>
+        <h3>Has also run on</h3>
+        <p>macOS, iPhone, Palm webOS, Openmoko, Nokia N800 and N810, Sharp Zaurus, OpenPandora, Sony Nav-U and Mio navigators, and MeeGo in-vehicle Linux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compatibility">
+  <div class="wrap">
+    <h2>Works with the maps and gear you have</h2>
+    <p>Navit is built from plugins, so each part can be swapped for what your device has.</p>
+    <dl class="specs">
+      <div><dt>Maps</dt><dd>OpenStreetMap, as <a href="https://github.com/navit-gps/gh-actions-mapserver/releases/latest">ready-made maps for 330 regions</a> or converted yourself with the included <code>maptool</code>. Also Garmin IMG, ESRI shapefiles, Marco Polo Großer Reiseplaner, and CSV or text files for your own points.</dd></div>
+      <div><dt>Position</dt><dd>gpsd, any NMEA receiver on a serial, USB or Bluetooth port, Android location, GeoClue, and GPS on Windows CE. A demo mode drives the route without a receiver.</dd></div>
+      <div><dt>Routing</dt><dd>Profiles for car, fastest or shortest, car without tolls, truck, bike, pedestrian and horse. Routes update when you leave them, and an experimental traffic module can route around reported delays.</dd></div>
+      <div><dt>Voice</dt><dd>eSpeak, Speech Dispatcher, Android text-to-speech, or any program that speaks a line of text.</dd></div>
+      <div><dt>Screen</dt><dd>A touch-friendly built-in interface, plus GTK and Qt front ends. Drawing through OpenGL, SDL, GTK, Qt, Win32 or Android graphics.</dd></div>
+      <div><dt>Integration</dt><dd>A D-Bus API lets other programs set destinations, read the route and control the map. The GENIVI Alliance built its in-vehicle navigation proof of concept on the Navit core.</dd></div>
+    </dl>
+  </div>
+</section>
