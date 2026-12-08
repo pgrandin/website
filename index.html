@@ -1,1119 +1,413 @@
----
-layout: default
-title: Navit-car navigation system
-css:
-  - assets/css/layerslider.css
-  - assets/css/cform.css
-  - assets/css/style-front.css
-  - assets/css/settings.css
-  - assets/css/yith-quick-view.css
-  - assets/css/js-composer.css
-  - assets/css/animate.min.css
-  - assets/css/font-awesome.min.css
-  - assets/css/jquery.fancybox.css
-  - assets/css/etline.css
-  - assets/css/owl.carousel.css
-  - assets/css/owl.theme.css
-  - assets/css/linecons.css
-  - assets/css/style.css
-  - assets/css/grid.css
-  - assets/css/prettyPhoto.css
-  - assets/css/header-transparent.css
-  - assets/css/extention.css
-ext-css:
-  - https://fonts.googleapis.com/css?family=Montserrat:400,700
-  - https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic,800,800italic
-  - https://fonts.googleapis.com/css?family=Lato:400,100,100italic,300,300italic,400italic,700,700italic,900,900italic
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Navit: free offline navigation since 2005</title>
+<meta name="description" content="Navit is free, open source turn-by-turn navigation that works fully offline and sends no data. In development since 2005, it runs on Linux, Android, Windows, TomTom and hardware other apps left behind.">
+<meta name="theme-color" content="#ffefb7">
+<link rel="icon" href="img/navit.svg" type="image/svg+xml">
+<style>
+/* Everything is served from this folder: no third-party fonts, scripts, or trackers. */
+@font-face {
+  font-family: "Overpass";
+  src: url("fonts/overpass.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
 
+/* Colours come from Navit's own car map layout (navit_layout_car_shipped.xml). */
+:root {
+  --route: #0000a0;   /* street_route */
+  --land: #ffefb7;    /* poly_land */
+  --water: #82c8ea;   /* poly_water */
+  --road: #ffff00;    /* highway fill */
+  --casing: #ff0000;  /* highway casing */
+  --ink: #16163a;
+  --muted: #4a4a66;
+  --rule: #d8d4c0;
+  --paper: #ffffff;
+  --measure: 38rem;
+}
 
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
+body {
+  margin: 0;
+  font-family: "Overpass", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: lining-nums;
+}
 
+img { max-width: 100%; height: auto; display: block; }
 
+a { color: var(--route); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; border-radius: 2px; }
 
+h1, h2, h3 { line-height: 1.08; margin: 0 0 .5em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); font-weight: 900; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 850; }
+h3 { font-size: 1.25rem; font-weight: 800; }
+p { margin: 0 0 1em; max-width: var(--measure); }
 
-	<!-- Mobile Nav (activates when page is in mobile version) -->
-	<div id="mobile-menu-container">
-		<button type="button" id="toggle-mobile-menu" class="toggle-button" data-target="main-menu-wrapper">
-		<span class="sr-only">Toggle navigation</span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-		</button>
-		<div class="mobile-menu-triangle">
-		</div>
-		<div id="mobile-menu-wrapper" class="mobile-menu">
-			<ul id="menu-top-menu" class="menu">
-				<li class="menu-item "><a href="index.html">Home</a></li>
-				<li class="menu-item "><a href="#download">Download</a></li>
-				<li class="menu-item "><a href="#screenshots">Screenshots</a></li>
-				<li class="menu-item "><a href="#donate">Donate</a></li>
-				<li class="menu-item "><a href="#contactus">Contact Us</a></li>
-			</ul>
-		</div>
-	</div>
-	
-	<!-- Main Nav -->
-	<header id="cmo-header" class="header-style-1 enable-sticky">
-	<div id="header-info-bar" class="darkbg">
-		<div class="container">
-			
-			<ul class="header-social">
-				
-				<li><a href="https://www.facebook.com/NavitProject" class="social-facebook"><i class="fa fa-facebook"></i></a></li>
-				<li><a href="https://twitter.com/NavitProject" class="social-twitter"><i class="fa fa-twitter"></i></a></li>
-				<li><a href="https://www.linkedin.com/company/navit-project" class="social-linkedin"><i class="fa fa-linkedin"></i></a></li>
-				
-			</ul>
-		</div>
-	</div>
-	<nav class="container">
-	<div class="mobile-nav">
-		<button type="button" id="navbar-toggle" class="toggle-button" data-target="mobile-menu-container">
-		<span class="sr-only">Toggle navigation</span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-		<span class="icon-bar"></span>
-		</button>
-	</div>
-	<div id="logo-header">
-		<a class="logo" href="index.html">
-		<span><img src="assets/images/logo.png" alt="Default Logo Light"/></span>
-		</a>
-	</div>
-	<div id="main-menu-wrapper" class="main-menu">
-		<ul id="menu-top-menu-1" class="menu">
-			<li class="menu-item "><a href="index.html">Home</a></li>
-			<li class="menu-item "><a href="#download">Download</a></li>
-			<li class="menu-item "><a href="#screenshots">Screenshots</a></li>
-			<li class="menu-item "><a href="#donate">Donate</a></li>
-			<li class="menu-item "><a href="#contactus">Contact Us</a></li>
-		</ul>
-	</div>
-	</nav>
-	</header>
+.wrap { max-width: 72rem; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.band { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.land { background: var(--land); }
 
-	
-	<div id="cmo-header-slider" class="cmo-rev-slider">
-		<div id="rev_slider_27_1_wrapper" class="rev_slider_wrapper fullwidthbanner-container" style="margin:0px auto;background-color:#E9E9E9;padding:0px;margin-top:0px;margin-bottom:0px;">
-			<!-- START REVOLUTION SLIDER 5.0.4.1 auto mode -->
-			<div id="rev_slider_27_1" class="rev_slider fullwidthabanner" style="display:none;" data-version="5.0.4.1">
-				<ul>
-					<!-- SLIDE  -->
-					<li data-index="rs-63" data-transition="random" data-slotamount="7" data-easein="default" data-easeout="default" data-masterspeed="300" data-thumb="assets/images/bn1.png" data-rotate="0" data-saveperformance="off" class="rev_dark_bg_overlay" data-title="Slide - 1" data-description="">
-					<!-- MAIN IMAGE -->
-					<img src="assets/images/bn1.png" alt="" data-bgposition="center center" data-kenburns="on" data-duration="8500" data-ease="Linear.easeNone" data-scalestart="100" data-scaleend="105" data-rotatestart="0" data-rotateend="0" data-offsetstart="0 0" data-offsetend="0 0" class="rev-slidebg" data-no-retina>
-					<!-- LAYERS -->
-					<!-- LAYER NR. 1 -->
-					<div class="tp-caption cmo-white-sub-heading tp-resizeme" id="slide-63-layer-1" data-x="center" data-hoffset="" data-y="center" data-voffset="-120" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="y:50px;opacity:0;s:1000;e:Power3.easeInOut;" data-transform_out="auto:auto;s:500;" data-start="1000" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 5; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 48px; line-height: 60px; font-weight: ; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;text-transform:uppercase;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						Navit is free and without ads.
-					</div>
-					<!-- LAYER NR. 2 -->
-					<div class="tp-caption cmo-white-heading tp-resizeme" id="slide-63-layer-2" data-x="center" data-hoffset="" data-y="center" data-voffset="-30" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="y:50px;opacity:0;s:1000;e:Power3.easeInOut;" data-transform_out="auto:auto;s:500;" data-start="2100" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 6; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 60px; line-height: 100px; font-weight: 700; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;text-transform:uppercase;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						Free maps based on OpenStreetMap.
-					</div>
-					
-					<div class="tp-caption cmo-white-sub-heading tp-resizeme" id="slide-63-layer-3" data-x="center" data-hoffset="" data-y="center" data-voffset="30" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="y:50px;opacity:0;s:1000;e:Power3.easeInOut;" data-transform_out="auto:auto;s:500;" data-start="2100" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 4; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 12px; line-height: 100px; font-weight: ; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						Disclaimer: OpenStreetMap is a trademark of the OpenStreetMap Foundation, and is used with their permission. This project is not endorsed by or affiliated with the OpenStreetMap Foundation.
-					</div>
-					</li>
-					<!-- SLIDE  -->
-					<li data-index="rs-64" data-transition="random" data-slotamount="7" data-easein="default" data-easeout="default" data-masterspeed="300" data-thumb="assets/images/bn2.png" data-rotate="0" data-saveperformance="off" data-title="Slide - 2" data-description="">
-					<!-- MAIN IMAGE -->
-					<img src="assets/images/bn2.png" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg" data-no-retina>
-					<!-- LAYERS -->
-					<!-- LAYER NR. 1 -->
-					<div class="tp-caption cmo-white-sub-heading tp-resizeme" id="slide-64-layer-1" data-x="center" data-hoffset="" data-y="center" data-voffset="-120" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="y:top;s:1000;e:Power3.easeInOut;" data-transform_out="auto:auto;s:300;" data-start="1200" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 5; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 48px; line-height: 60px; font-weight: 700; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;text-transform:uppercase;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						Navit does not track your usage
-					</div>
-					<!-- LAYER NR. 2 -->
-					<div class="tp-caption cmo-white-heading tp-resizeme" id="slide-64-layer-2" data-x="center" data-hoffset="" data-y="center" data-voffset="-30" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="x:50px;opacity:0;s:1200;e:Power3.easeInOut;" data-transform_out="auto:auto;s:300;" data-start="2200" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 6; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 60px; line-height: 100px; font-weight: 700; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;text-transform:uppercase;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						and respects your privacy.
-					</div>
-					
-					</li>
-					
-					<!-- SLIDE  -->
-					<li data-index="rs-65" data-transition="random" data-slotamount="7" data-easein="default" data-easeout="default" data-masterspeed="300" data-thumb="assets/images/bn3.png" data-rotate="0" data-saveperformance="off" data-title="Slide - 2" data-description="">
-					<!-- MAIN IMAGE -->
-					<img src="assets/images/bn3.png" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg" data-no-retina>
-					<!-- LAYERS -->
-					<!-- LAYER NR. 1 -->
-					<div class="tp-caption cmo-white-sub-heading tp-resizeme" id="slide-64-layer-1" data-x="center" data-hoffset="" data-y="center" data-voffset="-120" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="y:top;s:1000;e:Power3.easeInOut;" data-transform_out="auto:auto;s:300;" data-start="1200" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 5; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 48px; line-height: 60px; font-weight: 700; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;text-transform:uppercase;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						Navit can be used
-					</div>
-					<!-- LAYER NR. 2 -->
-					<div class="tp-caption cmo-white-heading tp-resizeme" id="slide-64-layer-2" data-x="center" data-hoffset="" data-y="center" data-voffset="-30" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="x:50px;opacity:0;s:1200;e:Power3.easeInOut;" data-transform_out="auto:auto;s:300;" data-start="2200" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 6; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: 60px; line-height: 100px; font-weight: 700; color: rgba(255, 255, 255, 1.00);font-family:Montserrat;text-transform:uppercase;padding:0 0 0 0;border-color:rgba(0, 0, 0, 1.00);border-radius:0 0 0 0;">
-						fully offline.
-					</div>
-					<!-- LAYER NR. 3 -->
-					<div class="tp-caption black tp-resizeme" id="slide-64-layer-3" data-x="center" data-hoffset="" data-y="center" data-voffset="120" data-width="['auto']" data-height="['auto']" data-transform_idle="o:1;" data-transform_in="opacity:0;s:800;e:Power3.easeInOut;" data-transform_out="auto:auto;s:300;" data-start="3700" data-splitin="none" data-splitout="none" data-responsive_offset="on" style="z-index: 7; min-width: auto; min-height: auto; white-space: nowrap; max-width: auto; max-height: auto; font-size: px; line-height: px; font-weight: 100; color: rgba(0, 0, 0, 1.00);font-family:Arial;padding:0 0 0 0;border-radius:0 0 0 0;">
-						<a class="cmo-button wpb_content_element transparent medium shape-pill trans-btn" href="#download" target="_blank" style="border-width: 2px; color:#fff; "><span>DOWNLOAD NOW</span></a>
-					</div>
-					</li>
-				</ul>
-				<div class="tp-bannertimer" style="height: 5px; background-color: rgba(0, 0, 0, 0.15);">
-				</div>
-			</div>
-		</div>
-		<!-- END REVOLUTION SLIDER -->
-	</div>
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 1; }
 
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 900; font-size: 1.6rem; color: var(--ink); text-decoration: none; }
+.brand img { width: 2.2rem; height: 2.2rem; }
+.top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.top nav a.btn { color: #fff; }
+.top nav a.btn:hover { text-decoration: none; }
+.btn-small { font-size: .95rem; padding: .55em 1em .45em; }
+.top nav a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
 
-	<div id="main-container">
-		<div class="page-content container page-page ">
-			<section class="cmo-mainbar">
-			<h2 class="hidden">Page - Home &#8211; IT Services</h2>
-			<article id="post-4757" class="post-4757 page type-page status-publish hentry">
-			<div style="background-attachment: scroll !important;" class="vc_row wpb_row vc_row-fluid">
-				<div class="vc_col-sm-12 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						<div class="cmo-section-header wpb_content_element clearfix text-center " id='cmo-section-header-1'>
-							<h2 class='heading'>WHAT IS NAVIT</h2>
-							<div class='separator'>
-							</div>
-							<p class='header-text'>
-								Navit is a car navigation system with routing engine.
-								Navit's modular design is capable of using vector maps of various formats for routing and rendering on the screen. It's even possible to use multiple maps at the same time.
-								The GTK+ or SDL user interfaces are designed to work well with touch screen displays. Points of Interest of various formats are displayed on the map.
-								The current vehicle position is either read from gpsd or directly from NMEA GPS sensors.
-								The routing engine not only calculates an optimal route to your destination, but also generates directions and even speaks to you using espeak.
-								Navit currently speaks 49 languages, can run on various platforms (Linux, Windows, Android, OpenMoko Freerunner, Wince, Nokia n800 Internet tables, iPhone, Zaurus..)
-							</p>
-							
-							
-						
-						<div id="text-3" class="cmo-footer-sidebar-2 clearfix widget_text">
-							<h2 class='heading'>FOR MORE INFORMATION FIND US ON</h2>
-							<div class='separator'>
-							</div>
-							<div class="textwidget">
-								<div class="row">
-									<div class="col-sm-12">
-										<div class="cmosc-link">
-											<a href="https://navit.readthedocs.io" target="_blank"><i class="fa fa-angle-double-right"></i>DOCUMENTATION</a>
-										</div>
-										<div class="cmosc-link">
-											<a href="https://discord.gg/ADfXxZx" target="_blank"><i class="fa fa-angle-double-right"></i>OUR DISCORD WORKSPACE</a>
-										</div>
-										<div class="cmosc-link">
-											<a href="https://github.com/navit-gps/navit" target="_blank"><i class="fa fa-angle-double-right"></i>THE GITHUB PROJECT PAGE</a>
-										</div>
-										<div class="cmosc-link">
-											<a href="https://github.com/navit-gps/navit/issues" target="_blank"><i class="fa fa-angle-double-right"></i>THE GITHUB ISSUES TRACKER</a>
-										</div>
-										<div class="cmosc-link">
-											<a href="http://doxygen.navit-project.org/" target="_blank"><i class="fa fa-angle-double-right"></i>TECHNICAL DOCUMENTATION (doxygen)</a>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						
-						</div>
-						
-						
-					</div>
-				</div>
-			</div>
-			
-			<hr />
-			
-			
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem); }
+.hero p.lede { font-size: 1.25rem; }
+.hero .release { font-size: 1rem; color: var(--muted); margin-top: 1.25rem; }
+.screen { margin: 0; }
+.screen img { border: .5rem solid var(--ink); border-radius: .75rem; width: 100%; }
+.screen figcaption { font-size: .95rem; color: var(--muted); margin-top: .6rem; }
 
-			<div class="vc_row-full-width">
-			</div>
-			<div style="background-attachment: scroll !important;" data-vc-full-width="true" data-vc-full-width-init="false" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid vc_custom_1438184376540 vc_row-no-padding">
-				<div class="vc_col-sm-12 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						<div class="vc_row wpb_row vc_inner vc_row-fluid">
-							<div class="wpb_column vc_column_container vc_col-sm-8 vc_col-sm-offset-2">
-								<div class="wpb_wrapper">
-									<div class="cmo-section-header wpb_content_element clearfix text-center " id='cmo-section-header-9'>
-										<h2 class='heading'>WHY USE NAVIT</h2>
-										<div class='separator'>
-										</div>
-										
-									</div>
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="vc_row wpb_row vc_inner vc_row-fluid">
-							
-							<div class="wpb_column vc_column_container vc_col-sm-6">
-								<div class="wpb_wrapper">
-									<div class="vc_empty_space" style="height: 52px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-									<div class='cmo-content-box wpb_content_element clearfix text-left icon-onside icon-x-large no-hover color-black' id='cmo-content-box-11'>
-										<div class='icon '>
-											<div class='featured-icon image ' style="background-image: url('assets/images/home15-icon-11.png');">
-											</div>
-										</div>
-										<h3 class='title'>Privacy</h3>
-										<div class='content-container'>
-											<div class='content'>
-												Navit is a open source (GPL) car navigation system with routing engine. It can be used fully offline. It does not track your usage, and respects your privacy.
-											</div>
-										</div>
-									</div>
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-									
-								</div>
-							</div>
-							<div class="wpb_column vc_column_container vc_col-sm-6">
-								<div class="wpb_wrapper">
-									<div class="vc_empty_space" style="height: 52px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-									<div class='cmo-content-box wpb_content_element clearfix text-left icon-onside icon-x-large no-hover color-black' id='cmo-content-box-13'>
-										<div class='icon '>
-											<div class='featured-icon image ' style="background-image: url('assets/images/home15-icon-21.png');">
-											</div>
-										</div>
-										<h3 class='title'>User Friendly</h3>
-										<div class='content-container'>
-											<div class='content'>
-												It is a user friendly car navigation system that is supported on many operating system like Android, iOS, Windows, MacOS, Linux and many more. It also can speak in 49 languages.
-											</div>
-										</div>
-									</div>
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-									
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .55em; padding: .75em 1.3em .6em; border-radius: .5rem;
+  font: inherit; font-weight: 800; font-size: 1.05rem; line-height: 1.2;
+  text-decoration: none; border: 2px solid var(--route); cursor: pointer;
+}
+.icon { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
+.btn-primary { background: var(--route); color: #fff; }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+.btn-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-dark:hover { background: var(--route); border-color: var(--route); }
+.btn-secondary { background: transparent; color: var(--route); }
+.btn-secondary:hover { background: var(--paper); }
 
+/* The numbers, said as a sentence */
+.facts p { font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.3; font-weight: 500; max-width: 46rem; margin: 0; }
+.facts strong { font-weight: 850; }
 
-			<div class="vc_row-full-width">
-			</div>
+/* Privacy */
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.nolist { list-style: none; margin: .4rem 0 0; padding: 0; font-size: 1.25rem; font-weight: 700; }
+.nolist li { display: flex; gap: .9rem; align-items: center; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
+.nolist li:first-child { border-top: 1px solid var(--rule); }
+/* A "no entry" road sign as the marker: each item is something Navit does not have. */
+.nolist li::before {
+  content: ""; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: linear-gradient(#fff, #fff) center / 62% 20% no-repeat, #d40000;
+}
+.aside { font-size: 1rem; color: var(--muted); margin-top: 2rem; }
 
-			<div style="background-attachment: scroll !important;" data-vc-full-width="true" data-vc-full-width-init="false" class="vc_row wpb_row vc_row-fluid vc_custom_1436990444520 doption-secondary-bg-color">
-				<div class="vc_col-sm-12 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						<div class="cmo-section-header wpb_content_element clearfix text-center " id='cmo-section-header-1'>
-							<h2 class='heading'>HOW IT WORKS</h2>
-							<div class='separator'>
-							</div>
-							<p style="text-align:left; font-size:18px;">
-								Navit uses a Dijkstra algorithm for routing. The routing starts at the destination by assigning a value to each point directly connected to destination point. The value represents the estimated time needed to pass this distance.
-								<br />
-								Now the point with the lowest value is choosen using the Fibonacci heap and a value is assigned to connected points whos are unevaluated or whos current value ist greater than the new one.
-								<br />
-								The search is repeated until the origin is found.
-								<br />
-								Once the origin is reached, all that needs to be done is to follow the
-								points with the lowest values to the destination.
-							</p>
-						</div>
-						<a name="download" href="#"></a>
-						<div class="vc_empty_space" style="height: 32px">
-							<span class="vc_empty_space_inner"></span>
-						</div>
-						
-					</div>
-					
-				</div>
-			</div>
-			<div class="vc_row-full-width">
-			</div>
-			
-			<hr />
+/* Hardware */
+blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 6px solid var(--route); max-width: var(--measure); }
+blockquote p { font-size: 1.3rem; font-weight: 600; line-height: 1.4; margin-bottom: .5rem; }
+blockquote footer { font-size: 1rem; color: var(--muted); }
+.devices { list-style: none; margin: 2.5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1.5rem 1.25rem; }
+.devices figure { margin: 0; }
+.devices img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
+.devices figcaption { margin-top: .55rem; font-size: 1rem; line-height: 1.35; }
+.devices figcaption b { display: block; font-weight: 800; }
+.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem 3rem; }
+.platforms p { font-size: 1.05rem; }
 
-			<div style="background-attachment: scroll !important;" data-vc-full-width="true" data-vc-full-width-init="false" class="vc_row wpb_row vc_row-fluid doption-secondary-bg-color">
-				<div class="vc_col-sm-12 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						
-						<div class="cmo-section-header wpb_content_element clearfix text-center color-black" id='cmo-section-header-28'>
-							
-							<h2 class='heading'>DOWNLOAD NAVIT</h2>
-							<div class='separator'>
-							</div>
-							<p class='header-text'>
-								Download Navit for your device easily.
-								
-							</p>
-						</div>
-						<div class="vc_row wpb_row vc_inner vc_row-fluid">
-							<div class="wpb_column vc_column_container vc_col-sm-3">
-								<div class="wpb_wrapper">
-									<div class='cmo-pricing-column style2 featured wow bounceIn' id='cmo-content-box-29'>
-										<div class='title'>
-											<h3>Android</h3>
-										</div>
-										<hr />
-                    <div class='features'>
-                      <div class='feature'>
-                        <a id="cmo-button-63" href="https://play.google.com/store/apps/details?id=org.navitproject.navit">
-                          <img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" alt="android" />
-                        </a>
-                      </div>
-                    </div>
-                    <div class='separator'>OR</div>
-										<div class='footer'>
-                      <!-- That part will be filled using javascript on the page load-->
-                      <div class="cmo-button-wrapper clearfix align" id="download-apk-section"></div>
-										</div>
-									</div>
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-								</div>
-							</div>
-              <!--
-							<div class="wpb_column vc_column_container vc_col-sm-3">
-								<div class="wpb_wrapper">
-									<div class='cmo-pricing-column style2 featured wow bounceIn' id='cmo-content-box-31'>
-										<div class='title'>
-											<h3>iPhone</h3>
-										</div>
-									
-										<div class='features'>
-											<div class='feature'>
-												<img src="assets/images/apple.png" alt="apple" />
-											</div>
-											
-										</div>
-										<div class='footer'>
-											<div class="cmo-button-wrapper clearfix align-">
-	                                            <a class="cmo-button shortcodebuttons  medium shape-round  " id="cmo-button-63" href="#"><span>DOWNLOAD</span></a>
-	                                        </div>
-										</div>
-									</div>
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-								</div>
-							</div>
-              -->
-							<div class="wpb_column vc_column_container vc_col-sm-3">
-								<div class="wpb_wrapper">
-									<div class='cmo-pricing-column style2 featured wow bounceIn' id='cmo-content-box-33'>
-										<div class='title'>
-											<h3>Windows</h3>
-										</div>
-										<div class='features'>
-											<div class='feature'>
-												<img src="assets/images/windows.png" alt="windows" />
-											</div>
-										</div>
-                    <div class='footer'>
-                      <!-- That part will be filled using javascript on the page load-->
-                      <div class="cmo-button-wrapper clearfix align" id="download-windows-section"></div>
-                    </div>
-                  </div>
-                  <div class="vc_empty_space" style="height: 32px">
-                    <span class="vc_empty_space_inner"></span>
-                  </div>
-								</div>
-							</div>
-							<div class="wpb_column vc_column_container vc_col-sm-3">
-								<div class="wpb_wrapper">
-									<div class='cmo-pricing-column style2 featured wow bounceIn' id='cmo-content-box-33'>
-										<div class='title'>
-											<h3>Navitom</h3>
-										</div>
-										<div class='features'>
-											<div class='feature'>
-												<img src="assets/images/logo.png" alt="navitom" />
-											</div>
-										</div>
-                    <div class='footer'>
-                      <!-- That part will be filled using javascript on the page load-->
-                      <div class="cmo-button-wrapper clearfix align" id="download-navitom-section"></div>
-                    </div>
-                  </div>
-                  <div class="vc_empty_space" style="height: 32px">
-                    <span class="vc_empty_space_inner"></span>
-                  </div>
-								</div>
-							</div>
-							<div class="wpb_column vc_column_container vc_col-sm-3">
-								<div class="wpb_wrapper">
-									<div class='cmo-pricing-column style2 featured wow bounceIn' id='cmo-content-box-35'>
-										<div class='title'>
-											<h3>SOURCE CODE</h3>
-										</div>
-										<div class='features'>
-											<div class='feature'>
-												<img src="assets/images/code.png" alt="source code" />
-											</div>
-										</div>
-										<div class='footer'>
-                      <!-- That part will be filled using javascript on the page load-->
-                      <div class="cmo-button-wrapper clearfix align" id="download-source-section"></div>
-										</div>
-									</div>
-									<div class="vc_empty_space" style="height: 32px">
-										<span class="vc_empty_space_inner"></span>
-									</div>
-								</div>
-							</div>
-							
-						</div>
-						<a name="screenshots" href="#"></a>
-					</div>
-				</div>
-				
-			</div>
-			
-			<div class="vc_row-full-width">
-			
-			</div>
-			
-			
-			<div style="background-attachment: scroll !important;" class="vc_row wpb_row vc_row-fluid">
-				<div class="vc_col-sm-12 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						<div class="cmo-section-header wpb_content_element clearfix text-center color-black" id='cmo-section-header-28'>
-							<h2 class='heading'>SCREENSHOTS</h2>
-							<div class='separator'>
-							</div>
-							<p class='header-text'>
-								See our screenshots in many device.
-							</p>
-						</div>
-						<div id="cmosc-portfolio-1" class="cmo-portfolio ">
-							<div class="cmo-portfolio-grid-list-wrapper" data-columns="4" data-margin="20">
-								<div class="cmo-portfolio-categories-wrapper">
-									<ul class="filters">
-										<li class="active"><a href="index-3.html#" data-filter="*">All</a></li>
-										<li><a href="index-3.html#" data-filter="gtkplus">GTK+ (desktop) GUI</a></li>
-										<li><a href="index-3.html#" data-filter="GuiInternal">GuiInternal</a></li>
-										<li><a href="index-3.html#" data-filter="Other">Other</a></li>
-									</ul>
-								</div>
-								<div class="cmo-portfolio-items-wrapper">
-									<article id="4770" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4770 cmo_portfolio type-cmo_portfolio status-publish hentry portfolio_category-gtkplus">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gtk1.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gtk1.png" title="GTK gui, standard desktop" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">GTK gui, standard desktop</a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									<article id="4591" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4591 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-gtkplus">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gtk2.JPG')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gtk2.JPG" title="Navit running on Windows-XP (GTK toolkit)" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit running on Windows-XP (GTK toolkit)</a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									<article id="4599" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-dx cmo-portfolio-height-x post-4599 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-gtkplus">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gtk3.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gtk3.png" title="GTK gui under enlightenment, showing the roadbook, OSM map from Brest in France" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">GTK gui under enlightenment, showing the roadbook, OSM map from Brest in France </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									<article id="4601" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-dx cmo-portfolio-height-x post-4601 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint1.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint1.png" title="Navit on HTC Wildfire in portrait mode" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit on HTC Wildfire in portrait mode </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									<article id="4604" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-dx post-4604 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint2.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint2.png" title="Navit on Maemo " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit on Maemo </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									<article id="4606" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4606 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint3.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint3.png" title="GUI internal with OSD and Wifi POIs from FON" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">GUI internal with OSD and Wifi POIs from FON</a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									<article id="4608" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4608 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint4.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint4.png" title="Car-dark layout for night driving" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Car-dark layout for night driving </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4608" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4608 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint5.jpg')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint5.jpg" title="Mineque_001 OSD skin " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Mineque_001 OSD skin  </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4608" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4608 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint6.jpg')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint6.jpg" title="Mineque's OSD layout 3d view " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Mineque's OSD layout 3d view </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4608" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4608 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint7.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint7.png" title="nibbler01 v0.2 layout for Netbook & widescreen. Map of Rome city centre " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">nibbler01 v0.2 layout for Netbook & widescreen. Map of Rome city centre   </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4608" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4608 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-GuiInternal">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/gint8.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/gint8.png" title="Internal GUI on Asus A696 WinMobile 6.0, 3D wiew " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Internal GUI on Asus A696 WinMobile 6.0, 3D wiew </a></h3>
-													<div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									
-									<article id="4102" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4102 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-Other portfolio_tags-Other">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/other1.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/other1.png" title="Navit on OpenMoko" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit on OpenMoko</a></h3>
-													<div>
-														
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4102" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4102 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-Other portfolio_tags-Other">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/other2.jpg')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/other2.jpg" title="Navit on the Sharp Zaurus " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit on the Sharp Zaurus </a></h3>
-													<div>
-														
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4102" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4102 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-Other portfolio_tags-Other">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/other3.jpg')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/other3.jpg" title="Navit on the Sharp Zaurus " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit on the Sharp Zaurus </a></h3>
-													<div>
-														
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4102" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4102 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-Other portfolio_tags-Other">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/other4.png')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/other4.png" title="Navit SVN 3577 on Asus Mypal" data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit SVN 3577 on Asus Mypal</a></h3>
-													<div>
-														
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-									
-									<article id="4102" class="cmo-portfolio-item cmo-post-in-list cmo-portfolio-width-x cmo-portfolio-height-x post-4102 cmo_portfolio type-cmo_portfolio status-publish has-post-thumbnail hentry portfolio_category-Other portfolio_tags-Other">
-									<div class="cmo-portfolio-featured-image-wrapper">
-										<div class="cmo-portfolio-featured-image-bg" style="background-image: url('assets/images/other5.jpg')">
-											<div class="cmo-pfi-hover">
-												<div class="cmo-pfi-hover-inner">
-													<a href="assets/images/other5.jpg" title="Navit running on a Panasonic Toughbook CF-18 tablet  " data-fancybox-group="portfolio" class="cmo-pfi-external-link fancybox-image">
-													<i class="fa fa-search-plus"></i>
-													</a>
-													<h3><a href="#">Navit running on a Panasonic Toughbook CF-18 tablet  </a></h3>
-													<div>
-														
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									</article>
-								</div>
-								<a name="donate" href="#"></a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			
-			<hr />
-			
-			
-			<div style="background-attachment: scroll !important;" class="vc_row wpb_row vc_row-fluid vc_custom_1434944261918">
-				<div class="vc_col-sm-5 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						<div class="cmo-section-header wpb_content_element clearfix text-left color-black" id='cmo-section-header-8'>
-							<h2 class='heading'>DONATE</h2>
-							<div class='separator'>
-							</div>
-							<p class='header-text'>
-								We are an opensource project with no fundings. If you like our project and want to inspire us
-								you can donate us.
-							</p>
-						</div>
-						<div class="vc_empty_space" style="height: 50px">
-							<span class="vc_empty_space_inner"></span>
-						</div>
-						<div class="cmo-button-wrapper clearfix align-">
-							<form action="https://www.paypal.com/cgi-bin/webscr" method="post">
-								<input name="cmd" value="_s-xclick" type="hidden">
-								<input name="hosted_button_id" value="2668HGJWM7974" type="hidden">
-								<input class="cmo-button shortcodebuttons  medium shape-round  " id="cmo-button-63" name="submit" border="0" type="image" value="DONATE NOW">
-							</form>	                        
-	                    			</div>
-						<div class="vc_empty_space" style="height: 32px">
-							<span class="vc_empty_space_inner"></span>
-						</div>
-					</div>
-				</div>
-				<div class="vc_col-sm-6 vc_col-sm-offset-1 wpb_column vc_column_container ">
-					<div class="wpb_wrapper">
-						<div class='cmo-single-image clearfix center wow fadeIn transparent' id='cmo-single-image-10'>
-							<form action="https://www.paypal.com/cgi-bin/webscr" method="post">
-								<input name="cmd" value="_s-xclick" type="hidden">
-								<input name="hosted_button_id" value="2668HGJWM7974" type="hidden">
-								<input src="assets/images/paypal.png" name="submit" alt="PayPal - The safer, easier way to pay online." border="0" type="image">
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-			
-			
-			</article>
-			</section>
-		</div>
-	</div>
-	<a name="contactus" href="#"></a>
-	<footer id="cmo-footer" class="footer-style-1">
-		<div class='footer-widgets'>
-			<div class="container">
-				<div class="row">
-					<div class="col-md-3">
-						<aside class="cmo-sidebar">
-						<div id="text-2" class="cmo-footer-sidebar-1 clearfix widget_text">
-							<div class="textwidget">
-								<p>
-									<img src="assets/images/logo.png" alt="Footer Logo"/>
-								</p>
-								<p>
-									Navit is a car navigation system with routing engine.
-									Navit's modular design is capable of using vector maps of various formats for routing and rendering on the screen. It's even possible to use multiple maps at the same time.
-								</p>
-								
-							</div>
-						</div>
-						</aside>
-					</div>
-					
-					<div class="col-md-6">
-						<aside class="cmo-sidebar">
-						<div id="text-2" class="cmo-footer-sidebar-1 clearfix widget_text">
-							<div class="textwidget">
-								<h3>Contact Us</h3>
-								<div class="cmosc-contact-info">
-									<i class="fa fa-envelope-o"></i>
-									<div>
-										Martin Schaller (Project manager and contact for commercial inquiries):
-										<br /> cp15@navit-project.org
-									</div>
-								</div>
-								<div class="cmosc-contact-info">
-									<i class="fa fa-envelope-o"></i>
-									<div>
-										Michael Farmbauer:
-										<br /> horwitz@navit-project.org
-									</div>
-								</div>
-								<div class="cmosc-contact-info">
-									<i class="fa fa-envelope-o"></i>
-									<div>
-										Pierre Grandin:
-										<br /> kazer@navit-project.org
-									</div>
-								</div>
-								<div class="cmosc-contact-info">
-									<i class="fa fa-envelope-o"></i>
-									<div>
-										Nick Geoghegan (Press & Media):
-										<br /> number6@navit-project.org
-									</div>
-								</div>
-								
-							</div>
-						</div>
-						</aside>
-					</div>
-					
-					
-					
-					<div class="col-md-3">
-						<aside class="cmo-sidebar">
-						<div id="text-4" class="cmo-footer-sidebar-4 clearfix widget_text">
-							<h3>Social Links</h3>
-							<div class="textwidget">
-								<ul class="cmo-footer-social">
-									
-									
-									<li><a href="https://www.facebook.com/NavitProject" class="social-facebook"><i class="fa fa-facebook"></i></a></li>
-				<li><a href="https://twitter.com/NavitProject" class="social-twitter"><i class="fa fa-twitter"></i></a></li>
-				<li><a href="https://www.linkedin.com/company/navit-project" class="social-linkedin"><i class="fa fa-linkedin"></i></a></li>
-									
-								</ul>
-							</div>
-						</div>
-						
-						</aside>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div id="footer-copyright-bar">
-			<div class="container">
-				
-				<center>
-					<div id="footer-copyright-text" >
-					 &copy; 2019 Navit-project.org
-					</div>
-				</center>
-			</div>
-		</div>
-	</footer>
-	<div class='cmo-to-top'>
-		<a href='javascript:void(0);' class='cmo-to-top-anchor'><i class='fa fa-chevron-up'></i></a>
-	</div>
+/* Compatibility */
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 3rem; margin: 2rem 0 0; }
+.specs div { padding-block: 1.1rem; border-top: 1px solid var(--rule); }
+.specs dt { font-weight: 800; font-size: 1.15rem; margin-bottom: .25rem; }
+.specs dd { margin: 0; }
 
+/* History, drawn the way Navit draws a route: a navy line on a cased white street. */
+.route { --x: 2rem; --pad: 5.5rem; list-style: none; margin: 2.5rem 0 0; padding: 0 0 0 var(--pad); position: relative; }
+.route::before, .route::after { content: ""; position: absolute; top: .4rem; bottom: 1.2rem; }
+.route::before { left: calc(var(--x) - 16px); width: 32px; background: #fff; border: 2px solid #9c9888; border-radius: 16px; }
+.route::after { left: calc(var(--x) - 6px); width: 12px; background: var(--route); border-radius: 6px; }
+.route li { position: relative; padding-bottom: 2.25rem; }
+.route li::before {
+  content: ""; position: absolute; z-index: 1; top: .3rem;
+  left: calc(var(--x) - var(--pad) - 11px); width: 22px; height: 22px;
+  border-radius: 50%; background: #fff; border: 5px solid var(--route);
+}
+.route li:last-child { padding-bottom: 0; }
+.route li:last-child::before { /* destination flag */
+  left: calc(var(--x) - var(--pad) - 15px); width: 30px; height: 30px; border-radius: 3px;
+  border: 2px solid var(--ink);
+  background: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 0 0 / 13px 13px;
+}
+.route h3 { font-size: 1.9rem; font-weight: 900; color: var(--route); margin-bottom: .2rem; }
+.route p { margin-bottom: .5em; }
 
-<script type='text/javascript' src='assets/js/jquery.js'></script>
-<script type='text/javascript' src='assets/js/jquery-migrate.min.js'></script>
-<script type='text/javascript' src='assets/js/jquery-front-scripts.js'></script>
-<script type='text/javascript' src='assets/js/jquery.themepunch.tools.min.js'></script>
-<script type='text/javascript' src='assets/js/jquery.themepunch.revolution.min.js'></script>
-<script type="text/javascript" src="assets/js/revolution.extension.slideanims.min.js"></script>
-<script type="text/javascript" src="assets/js/revolution.extension.layeranimation.min.js"></script>
-<script type="text/javascript" src="assets/js/revolution.extension.navigation.min.js"></script>
-<script type="text/javascript" src="assets/js/revolution.extension.kenburn.min.js"></script>
-<script type='text/javascript' src='assets/js/jquery.form.min.js'></script>
-<script type='text/javascript' src='assets/js/contact-form.js'></script>
-<script type='text/javascript' src='assets/js/jquery.blockUI.min.js'></script>
-<script type='text/javascript' src='assets/js/jquery.cookie.min.js'></script>
-<script type='text/javascript' src='assets/js/frontend.js'></script>
-<script type='text/javascript' src='assets/js/jquery.prettyPhoto.min.js'></script>
-<script type='text/javascript' src='assets/js/core.min.js'></script>
-<script type='text/javascript' src='assets/js/widget.min.js'></script>
-<script type='text/javascript' src='assets/js/button.min.js'></script>
-<script type='text/javascript' src='assets/js/jquery.fancybox.pack.js'></script>
-<script type='text/javascript' src='assets/js/jquery.fancybox-media.js'></script>
-<script type='text/javascript' src='assets/js/owl.carousel.min.js'></script>
-<script type='text/javascript' src='assets/js/plugins.js'></script>
-<script type='text/javascript' src='assets/js/theme.js'></script>
-<script type='text/javascript' src='assets/js/js_composer_front.js'></script>
-<script type='text/javascript' src='assets/js/skrollr.min.js'></script>
-<script type='text/javascript' src='assets/js/contact-form.js'></script>
-<script type="text/javascript">
-  /* This updates the download inks dynamically */
-  jQuery(document).ready(function ($) {
-    $.getJSON("https://api.github.com/repos/navit-gps/navit/releases", function(json) {
-      var release = json[0];
-      /* Add the links for the source */
-      $("#download-source-section").html('<div class="cmo-button-wrapper clearfix align"><a class="cmo-button shortcodebuttons medium shape-round" id="cmo-button-63" href="https://github.com/navit-gps/navit/tree/'+ release.tag_name +'"><span>BROWSE CODE</span></a> </div>');
-      $("#download-source-section").append($("<div />").addClass("separator").css("height","10px"));
-      $("#download-source-section").append('<div class="cmo-button-wrapper clearfix align"><a class="cmo-button shortcodebuttons medium shape-round" id="cmo-button-63" href="https://github.com/navit-gps/navit/archive/'+ release.tag_name +'.zip"><span>DOWNLOAD AS ZIP</span></a> </div>');
-      $("#download-source-section").append($("<div />").addClass("separator").css("height","10px"));
-      $("#download-source-section").append('<div class="cmo-button-wrapper clearfix align"><a class="cmo-button shortcodebuttons medium shape-round" id="cmo-button-63" href="https://github.com/navit-gps/navit/archive/'+ release.tag_name +'.tar.gz"><span>DOWNLOAD AS TARBALL</span></a> </div>');
+/* Download */
+.dl { width: 100%; border-collapse: collapse; margin: 2rem 0 0; font-size: 1.05rem; }
+.dl th, .dl td { text-align: left; vertical-align: top; padding: .9rem 1rem .8rem 0; border-top: 1px solid var(--rule); }
+.dl tr:last-child th, .dl tr:last-child td { border-bottom: 1px solid var(--rule); }
+.dl th { font-weight: 800; width: 11rem; }
+.dl td:last-child { color: var(--muted); }
+.dl a { font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+code, pre { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .92em; }
+:not(pre) > code { background: var(--land); padding: .05em .35em; border-radius: .25rem; }
+pre { background: var(--ink); color: #fff; padding: 1rem 1.25rem; border-radius: .4rem; overflow-x: auto; max-width: var(--measure); }
+.steps-title { margin-top: 3rem; }
+.steps { margin: 1.5rem 0 0; padding-left: 1.6rem; max-width: var(--measure); }
+.steps li { padding-left: .4rem; margin-bottom: 1.25rem; }
+.steps li::marker { font-weight: 900; color: var(--route); }
+.steps p { margin-bottom: .6em; }
 
-      /* Add the links for the the assets attached to the release */
-      $.each(release.assets, function (idx, asset) {
-        var extension = asset.name.slice((asset.name.lastIndexOf(".") - 1 >>> 0) + 2);
-        var link = $("<a />").addClass("cmo-button shortcodebuttons medium shape-round");
-        var btn = $("<span />");
-        var sep = $("<div />").addClass("separator").css("height","10px");
-        var buttonlbl = "GET THE ";
-        switch(extension){
-          case "apk":
-            if(asset.name.includes("debug")){buttonlbl += "DEBUG ";}
-            if(asset.name.includes("x86")){buttonlbl += "x86 ";}
-            if(asset.name.includes("arm")){buttonlbl += "ARM ";}
-            if(buttonlbl  == "GET THE "){buttonlbl += asset.name;} else {buttonlbl += "APK";}
-            link.attr("href", asset.browser_download_url);
-            btn.text(buttonlbl);
-            link.append(btn);
-            $("#download-apk-section").append(link);
-            $("#download-apk-section").append(sep);
-            break;
-          case "exe":
-            buttonlbl += "EXE ";
-            if(asset.name.includes("wince")){buttonlbl += "WINCE";}
-            if(buttonlbl  == "GET THE EXE "){buttonlbl += "WIN32";}
-            link.attr("href", asset.browser_download_url);
-            btn.text(buttonlbl);
-            link.append(btn);
-            $("#download-windows-section").append(link);
-            $("#download-windows-section").append(sep);
-            break;
-          case "zip":
-            if(asset.name.includes("wince")){
-              buttonlbl += "ZIP FOR WINCE";
-              link.attr("href", asset.browser_download_url);
-              btn.text(buttonlbl);
-              link.append(btn);
-              $("#download-windows-section").append(link);
-              $("#download-windows-section").append(sep);
-              break;
-            }
-            if(asset.name.includes("navitom")){
-              buttonlbl = "GET NAVITOM ";
-              if(asset.name.includes("minimal")){buttonlbl += "MINIMAL";}
-              link.attr("href", asset.browser_download_url);
-              btn.text(buttonlbl);
-              link.append(btn);
-              $("#download-navitom-section").append(link);
-              $("#download-navitom-section").append(sep);
-            }
-            break;
-        }
-      });
-    });
-  });
-</script>
-<script type="text/javascript">
-	/******************************************
-		-	PREPARE PLACEHOLDER FOR SLIDER	-
-	******************************************/
-	var setREVStartSize=function(){
-		try{var e=new Object,i=jQuery(window).width(),t=9999,r=0,n=0,l=0,f=0,s=0,h=0;
-			e.c = jQuery('#rev_slider_27_1');
-			e.gridwidth = [1200];
-			e.gridheight = [700];
-			e.sliderLayout = "auto";
-			if(e.responsiveLevels&&(jQuery.each(e.responsiveLevels,function(e,f){f>i&&(t=r=f,l=e),i>f&&f>r&&(r=f,n=e)}),t>r&&(l=n)),f=e.gridheight[l]||e.gridheight[0]||e.gridheight,s=e.gridwidth[l]||e.gridwidth[0]||e.gridwidth,h=i/s,h=h>1?1:h,f=Math.round(h*f),"fullscreen"==e.sliderLayout){var u=(e.c.width(),jQuery(window).height());if(void 0!=e.fullScreenOffsetContainer){var c=e.fullScreenOffsetContainer.split(",");jQuery.each(c,function(e,i){u=jQuery(i).length>0?u-jQuery(i).outerHeight(!0):u}),e.fullScreenOffset.split("%").length>1&&void 0!=e.fullScreenOffset&&e.fullScreenOffset.length>0?u-=jQuery(window).height()*parseInt(e.fullScreenOffset,0)/100:void 0!=e.fullScreenOffset&&e.fullScreenOffset.length>0&&(u-=parseInt(e.fullScreenOffset,0))}f=u}else void 0!=e.minHeight&&f<e.minHeight&&(f=e.minHeight);e.c.closest(".rev_slider_wrapper").css({height:f})
-		}catch(d){console.log("Failure at Presize of Slider:"+d)}
-	};
-	setREVStartSize();
-	var tpj=jQuery;
-	tpj.noConflict();
-	var revapi27;
-	tpj(document).ready(function() {
-		if(tpj("#rev_slider_27_1").revolution == undefined){
-			revslider_showDoubleJqueryError("#rev_slider_27_1");
-		}else{
-			revapi27 = tpj("#rev_slider_27_1").show().revolution({
-				sliderType:"standard",
-				jsFileLocation:"http://yoursite.com/wp-content/plugins/revslider/public/assets/js/",
-				sliderLayout:"auto",
-				dottedOverlay:"none",
-				delay:5000,
-				navigation: {
-					keyboardNavigation:"off",
-					keyboard_direction: "horizontal",
-					mouseScrollNavigation:"off",
-					onHoverStop:"off",
-					touch:{
-						touchenabled:"on",
-						swipe_threshold: 75,
-						swipe_min_touches: 1,
-						swipe_direction: "horizontal",
-						drag_block_vertical: false
-					}
-					,
-					arrows: {
-						style:"hades",
-						enable:true,
-						hide_onmobile:false,
-						hide_onleave:false,
-						tmp:'<div class="tp-arr-allwrapper">	<div class="tp-arr-imgholder"></div></div>',
-						left: {
-							h_align:"left",
-							v_align:"center",
-							h_offset:20,
-							v_offset:0
-						},
-						right: {
-							h_align:"right",
-							v_align:"center",
-							h_offset:20,
-							v_offset:0
-						}
-					}
-					,
-					bullets: {
-						enable:true,
-						hide_onmobile:false,
-						style:"hades",
-						hide_onleave:false,
-						direction:"horizontal",
-						h_align:"center",
-						v_align:"bottom",
-						h_offset:0,
-						v_offset:20,
-						space:5,
-						tmp:'<span class="tp-bullet-image"></span>'
-					}
-				},
-				gridwidth:1200,
-				gridheight:700,
-				lazyType:"none",
-				shadow:0,
-				spinner:"spinner2",
-				stopLoop:"off",
-				stopAfterLoops:-1,
-				stopAtSlide:-1,
-				shuffle:"off",
-				autoHeight:"off",
-				hideThumbsOnMobile:"off",
-				hideSliderAtLimit:0,
-				hideCaptionAtLimit:0,
-				hideAllCaptionAtLilmit:0,
-				startWithSlide:0,
-				debugMode:false,
-				fallbacks: {
-					simplifyAll:"off",
-					nextSlideOnWindowFocus:"off",
-					disableFocusListener:"off",
-				}
-			});
-		}
-	});	/*ready*/
-</script>
+/* Get involved */
+.ways { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2.5rem; }
+.ways h3 { margin-bottom: .3rem; }
+.ways p { margin: 0 0 .5rem; font-size: 1.05rem; }
+.ways form { margin: 0; }
+.ways .actions { margin-top: .75rem; }
 
+/* Footer */
+.foot { background: var(--ink); color: #e9e8f2; font-size: 1rem; padding-block: 3rem; }
+.foot a { color: var(--land); }
+.foot :focus-visible { outline-color: var(--land); }
+.foot p { max-width: 46rem; }
 
+@media (max-width: 50rem) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); }
+  .route { --x: 1rem; --pad: 3.25rem; }
+  .route h3 { font-size: 1.6rem; }
+  .dl th { width: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-opencollective" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"/></symbol>
+  <symbol id="i-paypal" viewBox="0 0 24 24"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+</svg>
+
+<div class="land">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="img/navit.svg" alt="" width="35" height="35">Navit</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#involved">Get involved</a></li>
+        <li><a class="btn btn-dark btn-small" href="https://github.com/navit-gps/navit"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a class="btn btn-primary btn-small" href="https://discord.gg/ADfXxZx"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Chat on Discord</a></li>
+      </ul>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+<section class="land">
+  <div class="wrap hero">
+    <div>
+      <h1>Turn-by-turn navigation that keeps your location to itself.</h1>
+      <p class="lede">Navit is free, open source navigation for driving, cycling and walking. It plans your route on your own device with OpenStreetMap maps, so it needs no account, no mobile data and no server.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#download">Download Navit 0.5.9</a>
+        <a class="btn btn-dark" href="https://github.com/navit-gps/navit"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Navit on GitHub</a>
+      </div>
+      <p class="release">Version 0.5.9 came out on 5 December 2026, the third release this year.</p>
+    </div>
+    <figure class="screen">
+      <img src="img/rome.png" width="800" height="500" alt="Navit's map of central Rome with a dark blue route along Via Petroselli, the next turn in 290 metres, the speed, and the arrival time.">
+      <figcaption>Navit guiding a car through central Rome.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band facts" aria-label="Navit in numbers">
+  <div class="wrap">
+    <p>Since <strong>December 2005</strong>, about <strong>100 developers</strong> have made <strong>8,902 commits</strong> to Navit, and <strong>372 volunteers</strong> have translated it into <strong>more than 50 languages</strong>. Every year since then has brought fixes, new features or translations.</p>
+  </div>
+</section>
+
+<section class="band land" id="privacy">
+  <div class="wrap split">
+    <div>
+      <h2>Your location stays on your device</h2>
+      <p>Navit does all its work on the phone in your hand or the computer in your dashboard. Maps are files you download once. Routing, address search and spoken directions all run locally.</p>
+      <p>Navit has no server that receives your trips, so there is nothing to sell, leak or hand over. The only time it goes online is when you ask it to download a map.</p>
+      <p>You can check this yourself: every line of Navit is public under the GNU General Public License, version 2.</p>
+    </div>
+    <div>
+      <ul class="nolist">
+        <li>No account</li>
+        <li>No analytics or ad libraries</li>
+        <li>No server that sees where you go</li>
+        <li>No mobile data needed once a map is installed</li>
+      </ul>
+      <p class="aside">This website keeps the same rule. It sets no cookies, has no analytics, and loads no fonts or scripts from other servers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hardware">
+  <div class="wrap">
+    <h2>It runs on the device you already have</h2>
+    <p>Navit is written in C and draws its own maps, so it stays fast on hardware that newer apps left behind. On TomTom navigators it runs in 32 MB of memory. A $20 USB GPS receiver, an old laptop and a Navit map make a complete navigation system.</p>
+    <blockquote>
+      <p>“The hardware for this project does not need to be high-end. I had good results using both old Atom and i386 32-bit processors.”</p>
+      <footer>Pete Metcalfe, <a href="https://www.linux-magazine.com/Issues/2025/300/Navit"><cite>Linux Magazine</cite> issue 300</a>, 2025</footer>
+    </blockquote>
+
+    <ul class="devices">
+      <li><figure><img src="img/openmoko.jpg" width="640" height="480" loading="lazy" alt="Openmoko Neo 1973 phone showing a Navit map of a river and roads."><figcaption><b>Openmoko Neo 1973</b>Open Linux phone</figcaption></figure></li>
+      <li><figure><img src="img/zaurus.jpg" width="800" height="600" loading="lazy" alt="Sharp Zaurus clamshell PDA showing a Navit map with a route in red."><figcaption><b>Sharp Zaurus</b>Linux PDA with a keyboard</figcaption></figure></li>
+      <li><figure><img src="img/mypal.jpg" width="556" height="544" loading="lazy" alt="Asus MyPal pocket computer held in a hand, showing a Navit street map."><figcaption><b>Asus MyPal</b>Windows CE pocket PC</figcaption></figure></li>
+      <li><figure><img src="img/pandora.jpg" width="800" height="600" loading="lazy" alt="OpenPandora handheld on a stone post next to a Bluetooth GPS receiver, showing a Navit map of Rostock."><figcaption><b>OpenPandora</b>Linux gaming handheld with a Bluetooth GPS</figcaption></figure></li>
+      <li><figure><img src="img/toughbook.jpg" width="800" height="533" loading="lazy" alt="Panasonic Toughbook tablet PC showing Navit's map with a red route."><figcaption><b>Panasonic Toughbook</b>Rugged tablet PC</figcaption></figure></li>
+    </ul>
+
+    <div class="platforms">
+      <div>
+        <h3>Supported today</h3>
+        <p>Linux, including the <a href="https://navit.readthedocs.io/en/latest/user/platforms/maintained/linux/raspberry_pi.html">Raspberry Pi</a>. Android. Windows. Windows CE. <a href="https://navit.readthedocs.io/en/latest/user/platforms/maintained/TomTom.html">TomTom navigators</a>. Sailfish OS on ARM and ARM64.</p>
+      </div>
+      <div>
+        <h3>Has also run on</h3>
+        <p>macOS, iPhone, Palm webOS, Openmoko, Nokia N800 and N810, Sharp Zaurus, OpenPandora, Sony Nav-U and Mio navigators, and MeeGo in-vehicle Linux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band land" id="compatibility">
+  <div class="wrap">
+    <h2>Works with the maps and gear you have</h2>
+    <p>Navit is built from plugins, so each part can be swapped for what your device has.</p>
+    <dl class="specs">
+      <div><dt>Maps</dt><dd>OpenStreetMap, as <a href="https://github.com/navit-gps/gh-actions-mapserver/releases/latest">ready-made maps for 330 regions</a> or converted yourself with the included <code>maptool</code>. Also Garmin IMG, ESRI shapefiles, Marco Polo Großer Reiseplaner, and CSV or text files for your own points.</dd></div>
+      <div><dt>Position</dt><dd>gpsd, any NMEA receiver on a serial, USB or Bluetooth port, Android location, GeoClue, and GPS on Windows CE. A demo mode drives the route without a receiver.</dd></div>
+      <div><dt>Routing</dt><dd>Profiles for car, fastest or shortest, car without tolls, truck, bike, pedestrian and horse. Routes update when you leave them, and an experimental traffic module can route around reported delays.</dd></div>
+      <div><dt>Voice</dt><dd>eSpeak, Speech Dispatcher, Android text-to-speech, or any program that speaks a line of text.</dd></div>
+      <div><dt>Screen</dt><dd>A touch-friendly built-in interface, plus GTK and Qt front ends. Drawing through OpenGL, SDL, GTK, Qt, Win32 or Android graphics.</dd></div>
+      <div><dt>Integration</dt><dd>A D-Bus API lets other programs set destinations, read the route and control the map. The GENIVI Alliance built its in-vehicle navigation proof of concept on the Navit core.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="history">
+  <div class="wrap">
+    <h2>On the road since 2005</h2>
+    <p>Navit was routing on OpenStreetMap before most of today’s navigation apps existed. Here is the route so far.</p>
+    <ol class="route">
+      <li>
+        <h3>2005</h3>
+        <p>Navit’s public history starts on 2 December, in Subversion on SourceForge.</p>
+      </li>
+      <li>
+        <h3>2007</h3>
+        <p>On 1 November, osm2navit arrives. Today it is called maptool. It can turn the whole OpenStreetMap planet into a Navit map, at a time when OpenStreetMap is three years old.</p>
+      </li>
+      <li>
+        <h3>2010</h3>
+        <p>Navit is one of 15 projects presenting in the Open Source Project Lounge at CeBIT. In March, <a href="https://www.heise.de/newsticker/meldung/Brandenburger-Polizei-testet-Open-Source-Navigationssystem-945269.html">heise reports</a> that the Brandenburg police are testing Navit with OpenStreetMap maps in patrol cars. In December, <a href="https://www.linux.com/?p=504663">Linux.com</a> names it one of the top five open source navigation apps.</p>
+      </li>
+      <li>
+        <h3>2015</h3>
+        <p>The project moves to GitHub. Version 0.5.0 ships on 31 December.</p>
+      </li>
+      <li>
+        <h3>2019</h3>
+        <p>At FOSDEM, the team shows how every change is built and tested automatically. In 2020 they return to show testing on farms of real devices.</p>
+      </li>
+      <li>
+        <h3>2021</h3>
+        <p>Version 0.5.6 ships in March. In the years that follow, maintainers keep Navit working on new systems, from Android location fixes to updated Windows builds and documentation.</p>
+      </li>
+      <li>
+        <h3>2025</h3>
+        <p><cite>Linux Magazine</cite> builds a standalone offline GPS around Navit and a $20 USB receiver.</p>
+      </li>
+      <li>
+        <h3>2026</h3>
+        <p>Three releases: 0.5.7 in February, 0.5.8 in November and 0.5.9 on 5 December. They bring better arrival time estimates, a new map downloader for Android, charging stations on the map, LZMA-compressed maps and a long list of memory fixes.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band land" id="download">
+  <div class="wrap">
+    <h2>Get Navit 0.5.9</h2>
+    <p>Released on 5 December 2026. Every file is also on the <a href="https://github.com/navit-gps/navit/releases/tag/v0.5.9">GitHub release page</a>.</p>
+    <div class="table-scroll">
+      <table class="dl">
+        <tr><th scope="row">Android</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-android-v0.5.9-signed.apk">APK</a>, 9.2 MB</td><td>Also on <a href="https://f-droid.org/packages/org.navitproject.navit/">F-Droid</a>.</td></tr>
+        <tr><th scope="row">Linux</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-linux-v0.5.9.tar.gz">tar.gz</a>, 6.0 MB</td><td>On Debian and Ubuntu: <code>sudo apt install navit</code>. Distribution packages can be older than this release.</td></tr>
+        <tr><th scope="row">Windows</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-win32-v0.5.9.exe">Installer</a>, 5.9 MB</td><td></td></tr>
+        <tr><th scope="row">Windows CE</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-wince-v0.5.9.cab">CAB</a>, 20.2 MB, or <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-wince-v0.5.9.zip">ZIP</a>, 5.9 MB</td><td>For pocket PCs and Windows CE car navigators.</td></tr>
+        <tr><th scope="row">TomTom</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-navitom_plugin-v0.5.9.zip">Plugin</a>, 12.7 MB, or <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-navitom_minimal-v0.5.9.zip">minimal</a>, 7.3 MB</td><td>The <a href="https://navit.readthedocs.io/en/latest/user/platforms/maintained/TomTom.html">TomTom guide</a> explains which one to use.</td></tr>
+        <tr><th scope="row">Sailfish OS</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-sailfish-v0.5.9-1.aarch64.rpm">ARM64 RPM</a> or <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-sailfish-v0.5.9-1.armv7hl.rpm">ARM RPM</a>, 4.3 MB</td><td></td></tr>
+        <tr><th scope="row">Source code</th><td><a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-source-v0.5.9.tar.gz">tar.gz</a>, 34.1 MB, and <a href="https://github.com/navit-gps/navit/releases/download/v0.5.9/navit-source-v0.5.9.tar.gz.asc">signature</a></td><td>Build guides are in the <a href="https://navit.readthedocs.io/en/latest/">documentation</a>.</td></tr>
+      </table>
+    </div>
+
+    <h3 class="steps-title">Start navigating in three steps</h3>
+    <ol class="steps">
+      <li><p>Install Navit for your device from the table above.</p></li>
+      <li>
+        <p>Get a map of your region. On Android, open the menu and choose <b>Download maps</b>. On other systems, download the <code>.bin</code> file for your region from the <a href="https://github.com/navit-gps/gh-actions-mapserver/releases/latest">Navit map server</a>, then add it to the map set in <code>navit.xml</code>:</p>
+        <pre><code>&lt;map type="binfile" enabled="yes" data="/path/to/region.bin"/&gt;</code></pre>
+        <p>You can also build your own map from any OpenStreetMap extract with <code>maptool</code>. The <a href="https://navit.readthedocs.io/en/latest/user/configuration/maps/osm.html">maps guide</a> explains how.</p>
+      </li>
+      <li><p>Set a destination and drive. From now on, Navit needs no network connection.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="involved">
+  <div class="wrap">
+    <h2>Get involved</h2>
+    <p>Navit is made by volunteers. There is a place for you whether you write C, speak a second language, or just drive a lot. The quickest way to reach the developers is the Navit Discord.</p>
+    <div class="actions"><a class="btn btn-primary" href="https://discord.gg/ADfXxZx"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Join the Navit Discord</a></div>
+    <ul class="ways">
+      <li><h3>Talk</h3><p>Ask questions, share your setup and meet the developers on <a href="https://discord.gg/ADfXxZx">Discord</a>.</p></li>
+      <li><h3>Code</h3><p>Report a bug or send a pull request on <a href="https://github.com/navit-gps/navit">GitHub</a>.</p></li>
+      <li><h3>Translate</h3><p>Help finish Navit in your language on <a href="https://hosted.weblate.org/engage/navit/">Weblate</a>.</p></li>
+      <li><h3>Document</h3><p>Fix or extend the <a href="https://navit.readthedocs.io/en/latest/">documentation</a>. It is written in the same repository as the code.</p></li>
+      <li>
+        <h3>Donate</h3>
+        <p>Support the volunteers who keep Navit going. On Open Collective, every donation and expense is public.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://opencollective.com/navit/donate"><svg class="icon" aria-hidden="true"><use href="#i-opencollective"/></svg>Donate on Open Collective</a>
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+            <input type="hidden" name="cmd" value="_s-xclick">
+            <input type="hidden" name="hosted_button_id" value="2668HGJWM7974">
+            <button class="btn btn-secondary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-paypal"/></svg>Donate with PayPal</button>
+          </form>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Navit is free software under the <a href="https://github.com/navit-gps/navit/blob/trunk/COPYING">GNU General Public License, version 2</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+    <p>OpenStreetMap is a trademark of the OpenStreetMap Foundation, and is used with their permission. This project is not endorsed by or affiliated with the OpenStreetMap Foundation.</p>
+    <p>Code and bug reports on <a href="https://github.com/navit-gps/navit">GitHub</a>. Chat with the team on <a href="https://discord.gg/ADfXxZx">Discord</a>. Contact: <a href="mailto:info@navit-project.org">info@navit-project.org</a>. This site uses no cookies, no analytics and no third-party resources. Its text font is <a href="fonts/OFL.txt">Overpass</a>, under the SIL Open Font License.</p>
+  </div>
+</footer>
+</body>
+</html>
